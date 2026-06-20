@@ -1,5 +1,3 @@
-version: '3.4'
-
 services:
   rabbitmq-test:
     ports:
@@ -58,10 +56,10 @@ services:
     ports:
       - "5103:80"
     entrypoint:
-        - dotnet
-        - test
-        - --logger
-        - trx;LogFileName=/tests/basket-functional-test-results.xml
+      - dotnet
+      - test
+      - --logger
+      - trx;LogFileName=/tests/basket-functional-test-results.xml
 
   basket-api-unit-test:
     environment:
@@ -80,10 +78,10 @@ services:
     ports:
       - "5113:80"
     entrypoint:
-        - dotnet
-        - test
-        - --logger
-        - trx;LogFileName=/tests/basket-unit-test-results.xml
+      - dotnet
+      - test
+      - --logger
+      - trx;LogFileName=/tests/basket-unit-test-results.xml
 
   catalog-api-functional-test:
     environment:
@@ -104,10 +102,10 @@ services:
     ports:
       - "5101:80"
     entrypoint:
-        - dotnet
-        - test
-        - --logger
-        - trx;LogFileName=/tests/catalog-functional-test-results.xml
+      - dotnet
+      - test
+      - --logger
+      - trx;LogFileName=/tests/catalog-functional-test-results.xml
 
   catalog-api-unit-test:
     environment:
@@ -128,10 +126,10 @@ services:
     ports:
       - "5191:80"
     entrypoint:
-        - dotnet
-        - test
-        - --logger
-        - trx;LogFileName=/tests/catalog-unit-test-results.xml
+      - dotnet
+      - test
+      - --logger
+      - trx;LogFileName=/tests/catalog-unit-test-results.xml
 
   ordering-api-functional-test:
     environment:
@@ -152,10 +150,10 @@ services:
     ports:
       - "5102:80"
     entrypoint:
-        - dotnet
-        - test
-        - --logger
-        - trx;LogFileName=/tests/ordering-functional-test-results.xml
+      - dotnet
+      - test
+      - --logger
+      - trx;LogFileName=/tests/ordering-functional-test-results.xml
 
   ordering-api-unit-test:
     environment:
@@ -176,10 +174,10 @@ services:
     ports:
       - "5112:80"
     entrypoint:
-        - dotnet
-        - test
-        - --logger
-        - trx;LogFileName=/tests/ordering-unit-test-results.xml
+      - dotnet
+      - test
+      - --logger
+      - trx;LogFileName=/tests/ordering-unit-test-results.xml
 
   marketing-api-functional-test:
     environment:
@@ -205,10 +203,10 @@ services:
     ports:
       - "5110:80"
     entrypoint:
-        - dotnet
-        - test
-        - --logger
-        - trx;LogFileName=/tests/marketing-functional-test-results.xml
+      - dotnet
+      - test
+      - --logger
+      - trx;LogFileName=/tests/marketing-functional-test-results.xml
 
   payment-api-test:
     environment:

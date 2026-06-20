@@ -1,5 +1,3 @@
-version: '3.4'
-
 # The default docker-compose.override file can use the "localhost" as the external name for testing web apps within the same dev machine.
 # The ESHOP_EXTERNAL_DNS_NAME_OR_IP environment variable is taken, by default, from the ".env" file defined like:
 #     ESHOP_EXTERNAL_DNS_NAME_OR_IP=localhost
@@ -223,29 +221,29 @@ services:
     volumes:
       - ./ApiGateways/Envoy/config/mobilemarketing:/etc/envoy
     ports:
-    - "5200:80"
-    - "15200:8001"
+      - "5200:80"
+      - "15200:8001"
 
   mobilemarketingapigw:
     volumes:
       - ./ApiGateways/Envoy/config/mobileshopping:/etc/envoy
     ports:
-    - "5201:80"
-    - "15201:8001"
+      - "5201:80"
+      - "15201:8001"
 
   webshoppingapigw:
     volumes:
       - ./ApiGateways/Envoy/config/webshopping:/etc/envoy
     ports:
-    - "5202:80"
-    - "15202:8001"
+      - "5202:80"
+      - "15202:8001"
 
   webmarketingapigw:
     volumes:
       - ./ApiGateways/Envoy/config/webmarketing:/etc/envoy
     ports:
-    - "5203:80"
-    - "15203:8001"
+      - "5203:80"
+      - "15203:8001"
 
   mobileshoppingagg:
     environment:
@@ -372,7 +370,7 @@ services:
   webhooks-client:
     environment:
       - ASPNETCORE_URLS=http://0.0.0.0:80
-      - Token=6168DB8D-DC58-4094-AF24-483278923590      # Webhooks are registered with this token (any value is valid) but the client won't check it
+      - Token=6168DB8D-DC58-4094-AF24-483278923590 # Webhooks are registered with this token (any value is valid) but the client won't check it
       - IdentityUrl=http://${ESHOP_EXTERNAL_DNS_NAME_OR_IP}:5105
       - CallBackUrl=http://${ESHOP_EXTERNAL_DNS_NAME_OR_IP}:5114
       - WebhooksUrl=http://webhooks-api
@@ -386,4 +384,3 @@ volumes:
     external: false
   eshop-basketdata:
     external: false
-

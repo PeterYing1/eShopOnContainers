@@ -51,7 +51,26 @@ RUN dotnet restore "eShopOnContainers-ServicesAndWebApps.sln"
 
 COPY . .
 WORKDIR /src/Web/WebMVC
-RUN dotnet publish --no-restore -c Release -o /app
+RUN mkdir -p wwwroot/lib/jquery wwwroot/lib/bootstrap wwwroot/lib/jquery-validation-unobtrusive wwwroot/lib/jquery-validate wwwroot/lib/toastr "wwwroot/lib/@microsoft/signalr" \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js -o wwwroot/lib/jquery/jquery.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js -o wwwroot/lib/jquery/jquery.min.js \
+ && curl -sL https://unpkg.com/bootstrap@4.3.1/dist/css/bootstrap.css -o wwwroot/lib/bootstrap/bootstrap.css \
+ && curl -sL https://unpkg.com/bootstrap@4.3.1/dist/css/bootstrap.css.map -o wwwroot/lib/bootstrap/bootstrap.css.map \
+ && curl -sL https://unpkg.com/bootstrap@4.3.1/dist/css/bootstrap.min.css -o wwwroot/lib/bootstrap/bootstrap.min.css \
+ && curl -sL https://unpkg.com/bootstrap@4.3.1/dist/css/bootstrap.min.css.map -o wwwroot/lib/bootstrap/bootstrap.min.css.map \
+ && curl -sL https://unpkg.com/bootstrap@4.3.1/dist/js/bootstrap.js -o wwwroot/lib/bootstrap/bootstrap.js \
+ && curl -sL https://unpkg.com/bootstrap@4.3.1/dist/js/bootstrap.min.js -o wwwroot/lib/bootstrap/bootstrap.min.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.11/jquery.validate.unobtrusive.js -o wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.11/jquery.validate.unobtrusive.min.js -o wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.0/jquery.validate.js -o wwwroot/lib/jquery-validate/jquery.validate.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.0/jquery.validate.min.js -o wwwroot/lib/jquery-validate/jquery.validate.min.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.js -o wwwroot/lib/toastr/toastr.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js -o wwwroot/lib/toastr/toastr.min.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.css -o wwwroot/lib/toastr/toastr.css \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css -o wwwroot/lib/toastr/toastr.min.css \
+ && curl -sL "https://unpkg.com/@microsoft/signalr@latest/dist/browser/signalr.js" -o "wwwroot/lib/@microsoft/signalr/signalr.js" \
+ && curl -sL "https://unpkg.com/@microsoft/signalr@latest/dist/browser/signalr.min.js" -o "wwwroot/lib/@microsoft/signalr/signalr.min.js"
+RUN dotnet publish --no-restore -c Release -o /app /p:RestoreLibraries=false
 
 FROM build AS publish
 

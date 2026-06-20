@@ -51,7 +51,20 @@ RUN dotnet restore "eShopOnContainers-ServicesAndWebApps.sln"
 
 COPY . .
 WORKDIR /src/Services/Identity/Identity.API
-RUN dotnet publish --no-restore -c Release -o /app
+RUN mkdir -p wwwroot/lib/jquery wwwroot/lib/bootstrap wwwroot/lib/jquery-validation-unobtrusive wwwroot/lib/jquery-validate \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.js -o wwwroot/lib/jquery/jquery.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js -o wwwroot/lib/jquery/jquery.min.js \
+ && curl -sL https://unpkg.com/bootstrap@4.1.3/dist/css/bootstrap.css -o wwwroot/lib/bootstrap/bootstrap.css \
+ && curl -sL https://unpkg.com/bootstrap@4.1.3/dist/css/bootstrap.css.map -o wwwroot/lib/bootstrap/bootstrap.css.map \
+ && curl -sL https://unpkg.com/bootstrap@4.1.3/dist/css/bootstrap.min.css -o wwwroot/lib/bootstrap/bootstrap.min.css \
+ && curl -sL https://unpkg.com/bootstrap@4.1.3/dist/css/bootstrap.min.css.map -o wwwroot/lib/bootstrap/bootstrap.min.css.map \
+ && curl -sL https://unpkg.com/bootstrap@4.1.3/dist/js/bootstrap.js -o wwwroot/lib/bootstrap/bootstrap.js \
+ && curl -sL https://unpkg.com/bootstrap@4.1.3/dist/js/bootstrap.min.js -o wwwroot/lib/bootstrap/bootstrap.min.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.10/jquery.validate.unobtrusive.js -o wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.10/jquery.validate.unobtrusive.min.js -o wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.js -o wwwroot/lib/jquery-validate/jquery.validate.js \
+ && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.min.js -o wwwroot/lib/jquery-validate/jquery.validate.min.js
+RUN dotnet publish --no-restore -c Release -o /app /p:RestoreLibraries=false
 
 FROM build AS publish
 

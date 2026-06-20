@@ -2,11 +2,9 @@
 #
 # MUST be used alongside "docker-compose.yml" in all windows container commands
 
-version: '3.4'
-
 services:
   sqldata:
-    image: mcr.microsoft.com/mssql/server:2017-latest 
+    image: mcr.microsoft.com/mssql/server:2017-latest
 
   nosqldata:
     image: mongo:windowsservercore
@@ -31,7 +29,6 @@ services:
     build:
       args:
         NODE_IMAGE: stefanscherer/node-windows:10
-
 
 networks:
   default:

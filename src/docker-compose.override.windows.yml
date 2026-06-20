@@ -1,5 +1,3 @@
-version: '3.4'
-
 # ONLY NEEDED WHEN RUNNING WINDOWS CONTAINERS
 #
 # This file sets the containers' environment variables:
@@ -21,7 +19,7 @@ version: '3.4'
 # INSTEAD OF
 # docker-compose -f docker-compose-windows.yml -f docker-compose.override.yml -f docker-compose.override.windows.yml up
 
-services:      
+services:
   basket-api:
     environment:
       - EventBusUserName=admin
