@@ -70,7 +70,7 @@ RUN mkdir -p wwwroot/lib/jquery wwwroot/lib/bootstrap wwwroot/lib/jquery-validat
  && curl -sL https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css -o wwwroot/lib/toastr/toastr.min.css \
  && curl -sL "https://unpkg.com/@microsoft/signalr@latest/dist/browser/signalr.js" -o "wwwroot/lib/@microsoft/signalr/signalr.js" \
  && curl -sL "https://unpkg.com/@microsoft/signalr@latest/dist/browser/signalr.min.js" -o "wwwroot/lib/@microsoft/signalr/signalr.min.js"
-RUN dotnet publish --no-restore -c Release -o /app /p:RestoreLibraries=false
+RUN rm libman.json && dotnet publish --no-restore -c Release -o /app
 
 FROM build AS publish
 

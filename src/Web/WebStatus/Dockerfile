@@ -59,7 +59,7 @@ RUN mkdir -p wwwroot/lib/jquery wwwroot/lib/bootstrap \
  && curl -sL https://unpkg.com/bootstrap@4.1.3/dist/css/bootstrap.min.css.map -o wwwroot/lib/bootstrap/bootstrap.min.css.map \
  && curl -sL https://unpkg.com/bootstrap@4.1.3/dist/js/bootstrap.js -o wwwroot/lib/bootstrap/bootstrap.js \
  && curl -sL https://unpkg.com/bootstrap@4.1.3/dist/js/bootstrap.min.js -o wwwroot/lib/bootstrap/bootstrap.min.js
-RUN dotnet publish --no-restore -c Release -o /app /p:RestoreLibraries=false
+RUN rm libman.json && dotnet publish --no-restore -c Release -o /app
 
 FROM build AS publish
 

@@ -64,7 +64,7 @@ RUN mkdir -p wwwroot/lib/jquery wwwroot/lib/bootstrap wwwroot/lib/jquery-validat
  && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.10/jquery.validate.unobtrusive.min.js -o wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js \
  && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.js -o wwwroot/lib/jquery-validate/jquery.validate.js \
  && curl -sL https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.min.js -o wwwroot/lib/jquery-validate/jquery.validate.min.js
-RUN dotnet publish --no-restore -c Release -o /app /p:RestoreLibraries=false
+RUN rm libman.json && dotnet publish --no-restore -c Release -o /app
 
 FROM build AS publish
 
