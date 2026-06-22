@@ -4,9 +4,9 @@
 
 | Service | External URL |
 |---|---|
-| **WebMVC** (MVC shopping app) | `http://localhost:5100` |
-| **WebSPA** (Angular shopping app) | `http://localhost:5104` |
-| **WebStatus** (Health checks dashboard) | `http://localhost:5107` |
+| **WebMVC** (MVC shopping app) | `http://host.docker.internal:5100` |
+| **WebSPA** (Angular shopping app) | `http://host.docker.internal:5104` |
+| **WebStatus** (Health checks dashboard) | `http://host.docker.internal:5107` |
 
 ---
 
